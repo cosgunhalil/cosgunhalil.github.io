@@ -17,23 +17,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 40px 28px;
+      padding: 40px 28px 28px;
       background: #101a26;
       color: #e9eef3;
       font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       text-align: center;
     }
     main { max-width: 760px; }
-    .name {
-      font-size: .85rem;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: #9aa9b8;
-    }
     blockquote {
-      margin-top: 36px;
       font-size: clamp(2rem, 5.5vw, 3.4rem);
       font-weight: 700;
       line-height: 1.15;
@@ -48,25 +39,22 @@
       font-size: .95rem;
       color: #9aa9b8;
     }
-    a {
-      display: inline-block;
-      margin-top: 56px;
-      color: #e9eef3;
-      font-weight: 600;
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    a.site {
+      color: #6b7d8f;
+      font-size: .75rem;
+      letter-spacing: 1px;
       text-decoration: none;
-      border-bottom: 2px solid #f28c28;
-      padding-bottom: 4px;
     }
-    a:hover { color: #f28c28; }
+    a.site:hover { color: #f28c28; }
   </style>
 </head>
 <body>
   <main>
-    <div class="name">Halil Coşgun</div>
     <blockquote>We will either find a way<br><span>or make one.</span></blockquote>
     <div class="line"></div>
     <cite>Hannibal Barca</cite>
-    <a href="https://halilcosgun.com">halilcosgun.com</a>
   </main>
+  <a class="site" href="https://halilcosgun.com">halilcosgun.com</a>
 </body>
 </html>
