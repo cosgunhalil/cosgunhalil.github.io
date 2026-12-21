@@ -33,7 +33,7 @@
       z-index: 0;
       display: block;
     }
-    main, a.site { position: relative; z-index: 1; }
+    main { position: relative; z-index: 1; }
     main {
       flex: 1;
       display: flex;
@@ -66,6 +66,128 @@
       text-decoration: none;
     }
     a.site:hover { color: #f28c28; }
+    .footer-links {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .footer-links .dot { color: #3a4b5d; font-size: .75rem; }
+    button.policy-link {
+      white-space: nowrap;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      color: #6b7d8f;
+      font-size: .75rem;
+      letter-spacing: 1px;
+    }
+    button.policy-link:hover { color: #f28c28; }
+
+    #policy {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(16, 26, 38, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .35s ease, visibility 0s linear .35s;
+    }
+    #policy.open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .35s ease, visibility 0s;
+    }
+    .policy-panel {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      background: rgba(20, 31, 44, 0.93);
+      border: 1px solid #243446;
+      border-radius: 16px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+      text-align: left;
+      transform: translateY(40px) scale(.97);
+      opacity: 0;
+      transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .35s ease;
+    }
+    #policy.open .policy-panel { transform: none; opacity: 1; }
+    .policy-panel::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 3px;
+      border-radius: 16px 16px 0 0;
+      background: #f28c28;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .6s cubic-bezier(.2, .8, .2, 1) .15s;
+    }
+    #policy.open .policy-panel::before { transform: scaleX(1); }
+    .policy-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid #243446;
+      background: #16222f;
+      color: #e9eef3;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 1;
+    }
+    .policy-close:hover { border-color: #f28c28; color: #f28c28; }
+    .policy-body {
+      overflow-y: auto;
+      padding: 40px 44px 44px;
+      color: #c3ccd6;
+      font-size: .98rem;
+      line-height: 1.7;
+      scrollbar-color: #2b3d51 transparent;
+    }
+    .policy-body h1 { color: #fff; font-size: 1.7rem; line-height: 1.25; padding-right: 40px; }
+    .policy-body h2 { color: #f28c28; font-size: 1.1rem; margin: 30px 0 10px; }
+    .policy-body p { margin: 10px 0; }
+    .policy-body ul { margin: 10px 0 10px 20px; }
+    .policy-body li { margin: 6px 0; }
+    .policy-body strong { color: #e9eef3; }
+    .policy-body a { color: #f28c28; text-decoration: none; border-bottom: 1px solid rgba(242, 140, 40, .35); }
+    .policy-body a:hover { border-bottom-color: #f28c28; }
+    .policy-body > * {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .4s ease, transform .4s ease;
+    }
+    #policy.open .policy-body > * { opacity: 1; transform: none; }
+    #policy.open .policy-body > :nth-child(1) { transition-delay: .12s; }
+    #policy.open .policy-body > :nth-child(2) { transition-delay: .18s; }
+    #policy.open .policy-body > :nth-child(3) { transition-delay: .24s; }
+    #policy.open .policy-body > :nth-child(4) { transition-delay: .30s; }
+    #policy.open .policy-body > :nth-child(5) { transition-delay: .36s; }
+    #policy.open .policy-body > :nth-child(n+6) { transition-delay: .42s; }
+
+    @media (max-width: 560px) {
+      #policy { padding: 10px; }
+      .policy-panel { max-height: 92vh; }
+      .policy-body { padding: 32px 22px 30px; font-size: .95rem; }
+      .footer-links { flex-direction: column; gap: 6px; }
+      .footer-links .dot { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #policy, .policy-panel, .policy-panel::before, .policy-body > * { transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -75,7 +197,95 @@
     <div class="line"></div>
     <cite>Hannibal Barca</cite>
   </main>
-  <a class="site" href="https://halilcosgun.com">halilcosgun.com</a>
+  <nav class="footer-links">
+    <a class="site" href="https://halilcosgun.com">halilcosgun.com</a>
+    <span class="dot">·</span>
+    <button class="policy-link" type="button" data-open-policy>Alien Survival Privacy Policy</button>
+  </nav>
+
+  <div id="policy" role="dialog" aria-modal="true" aria-labelledby="policy-title" aria-hidden="true">
+    <article class="policy-panel">
+      <button class="policy-close" type="button" aria-label="Close" data-close-policy>×</button>
+      <div class="policy-body" tabindex="-1">
+        <h1 id="policy-title">Alien Survival – Privacy Policy</h1>
+        <p><em>Effective [date the update is published]</em></p>
+        <p>Alien Survival: Pixel Shooter (“the game”) is made by Halil Coşgun, who publishes on Google Play as Bukrek Forge (“we”, “us”). We are responsible for the data described here. This policy explains what the game collects, why, who receives it, and the choices and rights you have wherever you play, including under the EU and UK GDPR, Brazil's LGPD, Türkiye's KVKK, Japan's APPI and US state privacy laws.</p>
+        <h2>In short</h2>
+        <ul>
+        <li>The game has no accounts and no chat. We never ask for your name, email or phone number.</li>
+        <li><strong>Ads</strong> are optional rewarded videos that play only when you choose to watch one. Where the law requires it, Google's consent message asks you first, and you can change your answer any time in <strong>Settings › Privacy › Ad Choices</strong>.</li>
+        <li><strong>Gameplay analytics and crash reports</strong> stay off until you tap <strong>ALLOW</strong> on the “Help us improve the game” panel. You can turn each one on or off any time in <strong>Settings › Privacy</strong>.</li>
+        <li>We don't sell your data for money.</li>
+        </ul>
+        <h2>What we don't collect</h2>
+        <p>We don't collect your name, email, phone number, contacts, photos or precise location.</p>
+        <h2>What is stored on your device</h2>
+        <p>Your progress (coins, upgrades, days cleared, best times), your settings and your privacy choices are saved on your device. Uninstalling the game deletes them, unless you use cloud save (below). If you allow notifications, the game schedules its reminders on your phone; nothing about them is sent to us.</p>
+        <h2>Google Play Games and cloud save</h2>
+        <p>On Android, the game signs you in to Google Play Games automatically (you can decline). When you're signed in, your progress is also saved in your Google account (Play Games Saved Games), so it comes back after reinstalling or on a new phone. Google provides this service under its own privacy policy (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>). We never receive your Google account's name, email or password; the game only reads and writes its own save in your account. You can delete it from the Play Games app or your Google account's data settings.</p>
+        <h2>Ads</h2>
+        <p>Ads play only when you choose to watch one, for example to revive, double your coins, reroll the cards on offer, swap a mission or get a free pack. They are served through <strong>Unity LevelPlay</strong>, which picks each ad from these networks: <strong>Unity Ads</strong> and <strong>ironSource Ads</strong> (both Unity) and <strong>Google AdMob</strong>. To show an ad, the networks collect your advertising ID, IP address, device and network information, and how you interact with ads. They use it to show and measure ads, limit how often you see the same ad and prevent fraud, and, only if you agree, to personalise ads.</p>
+        <ul>
+        <li><strong>European Economic Area, UK and Switzerland:</strong> when you first open the game, Google's consent message (based on the IAB Transparency &amp; Consent Framework) asks for your choices and lists every ad partner. The game requests no ads until this tool says it may. Ads are personalised only if you consent.</li>
+        <li><strong>US states with privacy laws:</strong> letting ad networks use your data for personalised ads can count as “selling” or “sharing” personal data, or “targeted advertising”, under these laws. You can opt out in Google's US privacy message: <strong>Settings › Privacy › Ad Choices</strong>. We pass your choice to LevelPlay and its networks, and ads are then not personalised.</li>
+        <li><strong>Everywhere:</strong> you can reset or delete your advertising ID in your Android settings (Google › Ads, or Privacy › Ads).</li>
+        </ul>
+        <p>Google explains how it uses data from apps that show its ads here: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
+        <h2>Gameplay analytics (only if you allow it)</h2>
+        <p>If you tap ALLOW, or turn on <strong>Settings › Privacy › Gameplay analytics</strong>, the game sends <strong>Google Firebase Analytics</strong>: an app instance ID, device model and OS version, language, approximate country (from the IP address), how you play (for example runs started, ended or left unfinished, time survived, waves, cards offered and picked, weapons used, bosses fought, coins earned and spent, upgrades bought), screens visited and settings changed, the game's frame rate, the ads you watched and the revenue they earned, whether you signed in to Google Play Games and whether cloud saving worked, and your privacy choices. Firebase reads your advertising ID only if you agreed to personalised ads.</p>
+        <p>We use this to understand how the game is played and how well it runs, so we can balance and improve it and see what the optional ads earn. While gameplay analytics is off, the game sends nothing to Firebase Analytics.</p>
+        <h2>Crash reports (only if you allow them)</h2>
+        <p>If you tap ALLOW, or turn on <strong>Settings › Privacy › Crash reports</strong>, the game sends <strong>Google Firebase Crashlytics</strong> reports when it crashes or hits an error: the error, device model and OS version, an installation ID, and the game state at the time (mode, day, weapons, run seed, language). We use them only to find and fix crashes. While crash reports are off, none are sent.</p>
+        <h2>Legal bases</h2>
+        <ul>
+        <li><strong>Consent:</strong> gameplay analytics, crash reports and personalised ads, and, in the EEA, the UK and Switzerland, storing and reading information on your device for ads (GDPR art. 6(1)(a); LGPD art. 7, I; KVKK art. 5(1)). You can withdraw consent any time in Settings › Privacy; this doesn't affect what was processed before.</li>
+        <li><strong>Providing the game you asked for:</strong> cloud save (GDPR art. 6(1)(b); LGPD art. 7, V; KVKK art. 5(2)(c)).</li>
+        <li><strong>Legitimate interests:</strong> non-personalised ads where consent isn't required, and measuring ads and preventing ad fraud (GDPR art. 6(1)(f); LGPD art. 7, IX; KVKK art. 5(2)(f)).</li>
+        </ul>
+        <h2>Who receives data</h2>
+        <p>Only these providers, each under its own privacy policy:</p>
+        <ul>
+        <li><strong>Google</strong> (Firebase, Play Games, AdMob and its consent tool): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>, <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></li>
+        <li><strong>Unity</strong> (LevelPlay, Unity Ads, ironSource Ads): <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">unity.com/legal/game-player-and-app-user-privacy-policy</a></li>
+        </ul>
+        <p>We don't sell your data for money and don't share it with anyone else.</p>
+        <h2>International transfers</h2>
+        <p>These providers process data on servers in several countries, including the United States. They protect these transfers with the safeguards the law requires, such as adequacy decisions and standard contractual clauses (GDPR chapter V, LGPD art. 33, KVKK art. 9).</p>
+        <h2>Security</h2>
+        <p>All data the game sends travels over encrypted connections (HTTPS) and is kept by the providers above with their own security measures. Your progress on the device is stored in the game's private app storage.</p>
+        <h2>How long data is kept</h2>
+        <ul>
+        <li><strong>Gameplay analytics (Firebase Analytics):</strong> deleted automatically after 2 months.</li>
+        <li><strong>Crash reports (Firebase Crashlytics):</strong> deleted automatically after 90 days, a period Google sets for every app.</li>
+        <li><strong>Ad networks:</strong> they keep the data they collect as their own policies describe.</li>
+        <li><strong>Cloud save:</strong> stays in your Google account until you delete it.</li>
+        <li><strong>Your choices and progress on the device:</strong> until you uninstall the game.</li>
+        </ul>
+        <h2>Your choices</h2>
+        <ul>
+        <li><strong>Ad Choices:</strong> Settings › Privacy › Ad Choices opens Google's privacy message again (shown where the law requires it).</li>
+        <li><strong>Gameplay analytics</strong> and <strong>Crash reports:</strong> separate on/off switches in Settings › Privacy.</li>
+        <li><strong>Deleting your data:</strong> copy your ID from Settings › Privacy (“Your ID for data requests”, COPY ID) and email it to us. We delete the gameplay analytics linked to it within 15 days. If you never allowed gameplay analytics, we hold no statistics about you.</li>
+        <li><strong>Cloud save:</strong> you can sign out of, or decline, Google Play Games; your progress then stays only on the device.</li>
+        </ul>
+        <h2>Your rights</h2>
+        <p>Wherever you live, you can ask us to tell you whether we process your data, give you a copy, correct or delete it, or stop processing it, and you can withdraw your consent. Because the game has no accounts, include your ID from Settings › Privacy so we can find your data. We reply within 15 days.</p>
+        <ul>
+        <li><strong>EEA, UK and Switzerland (GDPR):</strong> you can also ask us to restrict processing, and complain to your country's data protection authority.</li>
+        <li><strong>Brazil (LGPD art. 18):</strong> you can also ask for anonymisation and learn who we share data with, and complain to the ANPD (<a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a>).</li>
+        <li><strong>Türkiye (KVKK art. 11):</strong> you can also complain to the Personal Data Protection Authority (KVKK, <a href="https://www.kvkk.gov.tr" target="_blank" rel="noopener">kvkk.gov.tr</a>).</li>
+        <li><strong>Japan (APPI):</strong> you can ask us to disclose, correct, stop using or delete your personal information, and contact the Personal Information Protection Commission (<a href="https://www.ppc.go.jp" target="_blank" rel="noopener">ppc.go.jp</a>).</li>
+        <li><strong>United States (California and other states with privacy laws):</strong> you can ask to know, correct and delete your personal data and opt out of its “sale”, “sharing” or use for targeted advertising (Settings › Privacy › Ad Choices). You can use an authorised agent, and we won't treat you differently for using these rights.</li>
+        </ul>
+        <h2>Children</h2>
+        <p>The game is meant for players aged 13 and over and is not directed at children under 13. We don't knowingly collect data from children under 13. In the EEA, if you are under the age your country sets for consenting to online services (13 to 16), ask a parent before tapping ALLOW. If you believe a child under 13 has used the game, contact us and we will delete what we can.</p>
+        <h2>Changes</h2>
+        <p>If this policy changes, we will update this page and its effective date.</p>
+        <h2>Contact</h2>
+        <p>Halil Coşgun (Bukrek Forge) – <a href="mailto:bukrekforge@gmail.com">bukrekforge@gmail.com</a> – <a href="https://halilcosgun.com" target="_blank" rel="noopener">halilcosgun.com</a></p>
+      </div>
+    </article>
+  </div>
 
   <script>
   (function () {
@@ -119,7 +329,7 @@
         a: Math.random() * 0.25 + 0.05
       }));
       newWave();
-      ship = { x: W / 2, y: H - 64 - px * 5, cooldown: 0, dead: 0, shield: 60 };
+      ship = { x: W / 2, y: H - (W < 560 ? 104 : 72) - px * 5, cooldown: 0, dead: 0, shield: 60 };
       shots = []; bombs = [];
     }
 
@@ -308,6 +518,45 @@
     resize();
     if (reduceMotion) { draw(); }
     else requestAnimationFrame(loop);
+  })();
+  </script>
+  <script>
+  (function () {
+    // Gizlilik politikasi paneli; arka plandaki oyun hic durmaz
+    const HASH = "#alien-survival-privacy-policy";
+    const overlay = document.getElementById("policy");
+    const body = overlay.querySelector(".policy-body");
+    let lastFocus = null;
+
+    // Onizleme gibi kum havuzlu sayfalarda history API hata verebilir; panel yine de calisir
+    function setUrl(url, push) {
+      try {
+        if (push) history.pushState(null, "", url);
+        else history.replaceState(null, "", url);
+      } catch (e) { /* adres degismez, sorun yok */ }
+    }
+
+    function open(push) {
+      lastFocus = document.activeElement;
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      body.scrollTop = 0;
+      body.focus({ preventScroll: true });
+      if (push && location.hash !== HASH) setUrl(HASH, true);
+    }
+    function close() {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      if (location.hash === HASH) setUrl(location.pathname + location.search, false);
+      if (lastFocus) lastFocus.focus();
+    }
+
+    document.querySelectorAll("[data-open-policy]").forEach(b => b.addEventListener("click", () => open(true)));
+    overlay.querySelector("[data-close-policy]").addEventListener("click", close);
+    overlay.addEventListener("click", e => { if (e.target === overlay) close(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && overlay.classList.contains("open")) close(); });
+    window.addEventListener("hashchange", () => location.hash === HASH ? open(false) : close());
+    if (location.hash === HASH) requestAnimationFrame(() => open(false));
   })();
   </script>
 </body>
