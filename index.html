@@ -12,6 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101a26'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23f28c28'%3EHC%3C/text%3E%3C/svg%3E">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
     body {
       min-height: 100vh;
       display: flex;
@@ -22,13 +23,32 @@
       color: #e9eef3;
       font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       text-align: center;
+      overflow: hidden;
     }
-    main { max-width: 760px; }
+    #game {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+    }
+    main, a.site { position: relative; z-index: 1; }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 760px;
+      pointer-events: none;
+    }
     blockquote {
       font-size: clamp(2rem, 5.5vw, 3.4rem);
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: -1px;
+      text-wrap: balance;
+      text-shadow: 0 2px 24px #101a26, 0 0 48px #101a26;
     }
     blockquote span { color: #f28c28; }
     .line { width: 56px; height: 3px; background: #f28c28; margin: 36px auto 0; }
@@ -39,7 +59,6 @@
       font-size: .95rem;
       color: #9aa9b8;
     }
-    main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
     a.site {
       color: #6b7d8f;
       font-size: .75rem;
@@ -50,11 +69,246 @@
   </style>
 </head>
 <body>
+  <canvas id="game" aria-hidden="true"></canvas>
   <main>
     <blockquote>We will either find a way<br><span>or make one.</span></blockquote>
     <div class="line"></div>
     <cite>Hannibal Barca</cite>
   </main>
   <a class="site" href="https://halilcosgun.com">halilcosgun.com</a>
+
+  <script>
+  (function () {
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Renkler: arka planda kalmasi icin dusuk opaklik
+    const COLOR_ALIEN = ["rgba(154,169,184,0.22)", "rgba(154,169,184,0.18)", "rgba(154,169,184,0.15)"];
+    const COLOR_SHIP = "rgba(242,140,40,0.45)";
+    const COLOR_SHOT = "rgba(242,140,40,0.55)";
+    const COLOR_BOMB = "rgba(233,238,243,0.30)";
+    const COLOR_STAR = "rgba(233,238,243,";
+
+    // Ozgun piksel uzaylilar, 2 kare animasyon
+    const SPRITES = [
+      [["..X..X..", "...XX...", "..XXXX..", ".XX..XX.", "XXXXXXXX", "X.X..X.X", "..X..X..", ".X....X."],
+       ["..X..X..", "...XX...", "..XXXX..", ".XX..XX.", "XXXXXXXX", ".XX..XX.", "X......X", "........"]],
+      [["...XX...", ".XXXXXX.", "XX.XX.XX", "XXXXXXXX", ".X.XX.X.", "X......X", ".X....X.", "........"],
+       ["...XX...", ".XXXXXX.", "XX.XX.XX", "XXXXXXXX", "..X..X..", ".X.XX.X.", "X.X..X.X", "........"]],
+      [[".XXXXXX.", "XXXXXXXX", "X..XX..X", "XXXXXXXX", "..XXXX..", ".X.XX.X.", "X......X", "........"],
+       [".XXXXXX.", "XXXXXXXX", "X..XX..X", "XXXXXXXX", "..XXXX..", "X.X..X.X", ".X....X.", "........"]]
+    ];
+    const SHIP = ["...XX...", "..XXXX..", ".XXXXXX.", "XXXXXXXX", "XX.XX.XX"];
+
+    let W, H, px, dpr;
+    let stars = [], aliens = [], shots = [], bombs = [], sparks = [];
+    let fleet, ship, frame = 0, bombTimer = 0;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      px = Math.max(3, Math.round(Math.min(W, 1400) / 260));
+      stars = Array.from({ length: Math.round(W * H / 9000) }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        s: Math.random() * 1.4 + 0.3, v: Math.random() * 0.25 + 0.05,
+        a: Math.random() * 0.25 + 0.05
+      }));
+      newWave();
+      ship = { x: W / 2, y: H - 64 - px * 5, cooldown: 0, dead: 0, shield: 60 };
+      shots = []; bombs = [];
+    }
+
+    function newWave() {
+      const cell = px * 12;
+      const cols = Math.max(5, Math.min(11, Math.floor((W * 0.7) / cell)));
+      const rows = 5;
+      aliens = [];
+      for (let r = 0; r < rows; r++)
+        for (let c = 0; c < cols; c++)
+          aliens.push({ c, r, type: r === 0 ? 2 : r < 3 ? 1 : 0, alive: true });
+      fleet = { x: (W - cols * cell) / 2, y: px * 10, dir: 1, cell, cols, rows };
+    }
+
+    function alienPos(a) {
+      return { x: fleet.x + a.c * fleet.cell + px * 2, y: fleet.y + a.r * fleet.cell * 0.85 };
+    }
+
+    function drawSprite(rows, x, y, color) {
+      ctx.fillStyle = color;
+      for (let j = 0; j < rows.length; j++)
+        for (let i = 0; i < rows[j].length; i++)
+          if (rows[j][i] === "X") ctx.fillRect(x + i * px, y + j * px, px, px);
+    }
+
+    function burst(x, y, color, n) {
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, s = Math.random() * 2.5 + 0.5;
+        sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 40 + Math.random() * 20, color });
+      }
+    }
+
+    // Bot: tehlikeden kac, en yakin uzaylinin altina gec, ates et
+    function botThink() {
+      const live = aliens.filter(a => a.alive);
+      if (!live.length) return;
+      const half = px * 4;
+
+      let danger = 0;
+      for (const b of bombs) {
+        const dy = ship.y - b.y;
+        if (dy > 0 && dy < px * 40 && Math.abs(b.x - ship.x) < half * 2.2)
+          danger += b.x < ship.x ? 1 : -1;
+      }
+
+      let target = null, best = Infinity;
+      for (const a of live) {
+        const p = alienPos(a);
+        const lead = fleet.dir * fleetSpeed() * ((ship.y - p.y) / (px * 2.5));
+        const tx = p.x + px * 4 + lead;
+        const d = Math.abs(tx - ship.x) - a.r * px;
+        if (d < best) { best = d; target = tx; }
+      }
+
+      const speed = px * 0.9;
+      if (danger !== 0) ship.x += Math.sign(danger) * speed * 1.2;
+      else if (target !== null) {
+        const dx = target - ship.x;
+        ship.x += Math.max(-speed, Math.min(speed, dx));
+        if (Math.abs(dx) < px * 2 && ship.cooldown <= 0 && shots.length < 2) {
+          shots.push({ x: ship.x, y: ship.y - px });
+          ship.cooldown = 22;
+        }
+      }
+      ship.x = Math.max(half, Math.min(W - half, ship.x));
+    }
+
+    function fleetSpeed() {
+      const total = fleet.cols * fleet.rows;
+      const left = aliens.filter(a => a.alive).length || 1;
+      return (0.35 + 1.6 * (1 - left / total)) * (px / 4);
+    }
+
+    function update() {
+      frame++;
+      for (const s of stars) { s.y += s.v; if (s.y > H) { s.y = 0; s.x = Math.random() * W; } }
+
+      const live = aliens.filter(a => a.alive);
+      if (!live.length) { newWave(); return; }
+
+      // Filo hareketi
+      fleet.x += fleet.dir * fleetSpeed();
+      let minX = Infinity, maxX = -Infinity, maxY = 0;
+      for (const a of live) {
+        const p = alienPos(a);
+        minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x + px * 8); maxY = Math.max(maxY, p.y + px * 8);
+      }
+      if ((fleet.dir > 0 && maxX > W - px * 4) || (fleet.dir < 0 && minX < px * 4)) {
+        fleet.dir *= -1;
+        fleet.y += px * 3;
+      }
+      if (maxY > ship.y - px * 6) newWave();
+
+      // Uzayli atesi
+      if (--bombTimer <= 0) {
+        const shooter = live[Math.floor(Math.random() * live.length)];
+        const p = alienPos(shooter);
+        bombs.push({ x: p.x + px * 4, y: p.y + px * 8 });
+        bombTimer = 35 + Math.random() * 50;
+      }
+
+      // Oyuncu
+      if (ship.dead > 0) {
+        if (--ship.dead === 0) { ship.x = W / 2; ship.shield = 90; }
+      } else {
+        if (ship.cooldown > 0) ship.cooldown--;
+        if (ship.shield > 0) ship.shield--;
+        botThink();
+      }
+
+      // Mermiler
+      for (const s of shots) {
+        s.y -= px * 2.2;
+        for (const a of live) {
+          if (!a.alive) continue;
+          const p = alienPos(a);
+          if (s.x > p.x && s.x < p.x + px * 8 && s.y > p.y && s.y < p.y + px * 8) {
+            a.alive = false; s.y = -999;
+            burst(p.x + px * 4, p.y + px * 4, COLOR_SHOT, 14);
+            break;
+          }
+        }
+      }
+      shots = shots.filter(s => s.y > -10);
+
+      for (const b of bombs) {
+        b.y += px * 0.9;
+        if (ship.dead === 0 && ship.shield === 0 &&
+            Math.abs(b.x - ship.x) < px * 4 && b.y > ship.y && b.y < ship.y + px * 5) {
+          b.y = H + 99;
+          ship.dead = 90;
+          burst(ship.x, ship.y + px * 2, COLOR_SHIP, 30);
+        }
+      }
+      bombs = bombs.filter(b => b.y < H + 10);
+
+      for (const p of sparks) { p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96; p.life--; }
+      sparks = sparks.filter(p => p.life > 0);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (const s of stars) {
+        ctx.fillStyle = COLOR_STAR + s.a + ")";
+        ctx.fillRect(s.x, s.y, s.s, s.s);
+      }
+      const f = Math.floor(frame / 30) % 2;
+      for (const a of aliens) {
+        if (!a.alive) continue;
+        const p = alienPos(a);
+        drawSprite(SPRITES[a.type][f], p.x, p.y, COLOR_ALIEN[a.type]);
+      }
+      if (ship.dead === 0 && !(ship.shield > 0 && Math.floor(frame / 6) % 2))
+        drawSprite(SHIP, ship.x - px * 4, ship.y, COLOR_SHIP);
+      ctx.fillStyle = COLOR_SHOT;
+      for (const s of shots) ctx.fillRect(s.x - px / 4, s.y, px / 2, px * 2.5);
+      ctx.fillStyle = COLOR_BOMB;
+      for (const b of bombs) {
+        const zig = Math.floor(b.y / (px * 2)) % 2 ? px / 2 : -px / 2;
+        ctx.fillRect(b.x - px / 4 + zig, b.y, px / 2, px * 2);
+      }
+      for (const p of sparks) {
+        ctx.globalAlpha = p.life / 60;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, px * 0.6, px * 0.6);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    let last = 0, acc = 0;
+    const STEP = 1000 / 60;
+    function loop(t) {
+      acc += Math.min(100, t - (last || t));
+      last = t;
+      while (acc >= STEP) { update(); acc -= STEP; }
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 150);
+    });
+
+    resize();
+    if (reduceMotion) { draw(); }
+    else requestAnimationFrame(loop);
+  })();
+  </script>
 </body>
 </html>
