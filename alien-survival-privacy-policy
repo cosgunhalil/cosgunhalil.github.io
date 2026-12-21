@@ -1,0 +1,104 @@
+# Alien Survival – Privacy Policy
+
+*Effective [date the update is published]*
+
+Alien Survival: Pixel Shooter (“the game”) is made by Halil Coşgun, who publishes on Google Play as Bukrek Forge (“we”, “us”). We are responsible for the data described here. This policy explains what the game collects, why, who receives it, and the choices and rights you have wherever you play, including under the EU and UK GDPR, Brazil's LGPD, Türkiye's KVKK, Japan's APPI and US state privacy laws.
+
+## In short
+
+- The game has no accounts and no chat. We never ask for your name, email or phone number.
+- **Ads** are optional rewarded videos that play only when you choose to watch one. Where the law requires it, Google's consent message asks you first, and you can change your answer any time in **Settings › Privacy › Ad Choices**.
+- **Gameplay analytics and crash reports** stay off until you tap **ALLOW** on the “Help us improve the game” panel. You can turn each one on or off any time in **Settings › Privacy**.
+- We don't sell your data for money.
+
+## What we don't collect
+
+We don't collect your name, email, phone number, contacts, photos or precise location.
+
+## What is stored on your device
+
+Your progress (coins, upgrades, days cleared, best times), your settings and your privacy choices are saved on your device. Uninstalling the game deletes them, unless you use cloud save (below). If you allow notifications, the game schedules its reminders on your phone; nothing about them is sent to us.
+
+## Google Play Games and cloud save
+
+On Android, the game signs you in to Google Play Games automatically (you can decline). When you're signed in, your progress is also saved in your Google account (Play Games Saved Games), so it comes back after reinstalling or on a new phone. Google provides this service under its own privacy policy ([policies.google.com/privacy](https://policies.google.com/privacy)). We never receive your Google account's name, email or password; the game only reads and writes its own save in your account. You can delete it from the Play Games app or your Google account's data settings.
+
+## Ads
+
+Ads play only when you choose to watch one, for example to revive, double your coins, reroll the cards on offer, swap a mission or get a free pack. They are served through **Unity LevelPlay**, which picks each ad from these networks: **Unity Ads** and **ironSource Ads** (both Unity) and **Google AdMob**. To show an ad, the networks collect your advertising ID, IP address, device and network information, and how you interact with ads. They use it to show and measure ads, limit how often you see the same ad and prevent fraud, and, only if you agree, to personalise ads.
+
+- **European Economic Area, UK and Switzerland:** when you first open the game, Google's consent message (based on the IAB Transparency & Consent Framework) asks for your choices and lists every ad partner. The game requests no ads until this tool says it may. Ads are personalised only if you consent.
+- **US states with privacy laws:** letting ad networks use your data for personalised ads can count as “selling” or “sharing” personal data, or “targeted advertising”, under these laws. You can opt out in Google's US privacy message: **Settings › Privacy › Ad Choices**. We pass your choice to LevelPlay and its networks, and ads are then not personalised.
+- **Everywhere:** you can reset or delete your advertising ID in your Android settings (Google › Ads, or Privacy › Ads).
+
+Google explains how it uses data from apps that show its ads here: [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).
+
+## Gameplay analytics (only if you allow it)
+
+If you tap ALLOW, or turn on **Settings › Privacy › Gameplay analytics**, the game sends **Google Firebase Analytics**: an app instance ID, device model and OS version, language, approximate country (from the IP address), how you play (for example runs started, ended or left unfinished, time survived, waves, cards offered and picked, weapons used, bosses fought, coins earned and spent, upgrades bought), screens visited and settings changed, the game's frame rate, the ads you watched and the revenue they earned, whether you signed in to Google Play Games and whether cloud saving worked, and your privacy choices. Firebase reads your advertising ID only if you agreed to personalised ads.
+
+We use this to understand how the game is played and how well it runs, so we can balance and improve it and see what the optional ads earn. While gameplay analytics is off, the game sends nothing to Firebase Analytics.
+
+## Crash reports (only if you allow them)
+
+If you tap ALLOW, or turn on **Settings › Privacy › Crash reports**, the game sends **Google Firebase Crashlytics** reports when it crashes or hits an error: the error, device model and OS version, an installation ID, and the game state at the time (mode, day, weapons, run seed, language). We use them only to find and fix crashes. While crash reports are off, none are sent.
+
+## Legal bases
+
+- **Consent:** gameplay analytics, crash reports and personalised ads, and, in the EEA, the UK and Switzerland, storing and reading information on your device for ads (GDPR art. 6(1)(a); LGPD art. 7, I; KVKK art. 5(1)). You can withdraw consent any time in Settings › Privacy; this doesn't affect what was processed before.
+- **Providing the game you asked for:** cloud save (GDPR art. 6(1)(b); LGPD art. 7, V; KVKK art. 5(2)(c)).
+- **Legitimate interests:** non-personalised ads where consent isn't required, and measuring ads and preventing ad fraud (GDPR art. 6(1)(f); LGPD art. 7, IX; KVKK art. 5(2)(f)).
+
+## Who receives data
+
+Only these providers, each under its own privacy policy:
+
+- **Google** (Firebase, Play Games, AdMob and its consent tool): [policies.google.com/privacy](https://policies.google.com/privacy), [firebase.google.com/support/privacy](https://firebase.google.com/support/privacy)
+- **Unity** (LevelPlay, Unity Ads, ironSource Ads): [unity.com/legal/game-player-and-app-user-privacy-policy](https://unity.com/legal/game-player-and-app-user-privacy-policy)
+
+We don't sell your data for money and don't share it with anyone else.
+
+## International transfers
+
+These providers process data on servers in several countries, including the United States. They protect these transfers with the safeguards the law requires, such as adequacy decisions and standard contractual clauses (GDPR chapter V, LGPD art. 33, KVKK art. 9).
+
+## Security
+
+All data the game sends travels over encrypted connections (HTTPS) and is kept by the providers above with their own security measures. Your progress on the device is stored in the game's private app storage.
+
+## How long data is kept
+
+- **Gameplay analytics (Firebase Analytics):** deleted automatically after 2 months.
+- **Crash reports (Firebase Crashlytics):** deleted automatically after 90 days, a period Google sets for every app.
+- **Ad networks:** they keep the data they collect as their own policies describe.
+- **Cloud save:** stays in your Google account until you delete it.
+- **Your choices and progress on the device:** until you uninstall the game.
+
+## Your choices
+
+- **Ad Choices:** Settings › Privacy › Ad Choices opens Google's privacy message again (shown where the law requires it).
+- **Gameplay analytics** and **Crash reports:** separate on/off switches in Settings › Privacy.
+- **Deleting your data:** copy your ID from Settings › Privacy (“Your ID for data requests”, COPY ID) and email it to us. We delete the gameplay analytics linked to it within 15 days. If you never allowed gameplay analytics, we hold no statistics about you.
+- **Cloud save:** you can sign out of, or decline, Google Play Games; your progress then stays only on the device.
+
+## Your rights
+
+Wherever you live, you can ask us to tell you whether we process your data, give you a copy, correct or delete it, or stop processing it, and you can withdraw your consent. Because the game has no accounts, include your ID from Settings › Privacy so we can find your data. We reply within 15 days.
+
+- **EEA, UK and Switzerland (GDPR):** you can also ask us to restrict processing, and complain to your country's data protection authority.
+- **Brazil (LGPD art. 18):** you can also ask for anonymisation and learn who we share data with, and complain to the ANPD ([gov.br/anpd](https://www.gov.br/anpd)).
+- **Türkiye (KVKK art. 11):** you can also complain to the Personal Data Protection Authority (KVKK, [kvkk.gov.tr](https://www.kvkk.gov.tr)).
+- **Japan (APPI):** you can ask us to disclose, correct, stop using or delete your personal information, and contact the Personal Information Protection Commission ([ppc.go.jp](https://www.ppc.go.jp)).
+- **United States (California and other states with privacy laws):** you can ask to know, correct and delete your personal data and opt out of its “sale”, “sharing” or use for targeted advertising (Settings › Privacy › Ad Choices). You can use an authorised agent, and we won't treat you differently for using these rights.
+
+## Children
+
+The game is meant for players aged 13 and over and is not directed at children under 13. We don't knowingly collect data from children under 13. In the EEA, if you are under the age your country sets for consenting to online services (13 to 16), ask a parent before tapping ALLOW. If you believe a child under 13 has used the game, contact us and we will delete what we can.
+
+## Changes
+
+If this policy changes, we will update this page and its effective date.
+
+## Contact
+
+Halil Coşgun (Bukrek Forge) – [bukrekforge@gmail.com](mailto:bukrekforge@gmail.com) – [halilcosgun.com](https://halilcosgun.com)
